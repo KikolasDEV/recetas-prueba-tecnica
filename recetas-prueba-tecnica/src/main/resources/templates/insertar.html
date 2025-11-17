@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html th:replace="~{_global :: global(~{::title}, ~{::main})}"
+	xmlns:th="https://thymeleaf.org">
+<title>Nueva receta</title>
+
+<main class="d-flex justify-content-center">
+	<form style="min-width: 30rem" th:action="@{/nueva-receta}"
+		method="post" th:object="${receta}">
+		<input type="hidden" th:field="*{id}">
+
+		<div class="row mb-3">
+			<label class="col-sm-3 col-form-label">Nombre</label>
+			<div class="col-sm">
+				<input type="text" class="form-control" th:field="*{nombre}"
+					required>
+			</div>
+		</div>
+
+		<div class="row mb-3">
+			<label class="col-sm-3 col-form-label">Dificultad</label>
+			<div class="col-sm">
+				<!-- Bindea al id de la entidad relacionada -->
+				<select class="form-select" th:field="*{dificultad.id}" required>
+					<option value="" disabled selected>-- Selecciona
+						dificultad --</option>
+					<option value="1">Fácil</option>
+					<option value="2">Normal</option>
+					<option value="3">Difícil</option>
+				</select>
+			</div>
+		</div>
+
+		<div class="row mb-3">
+			<div class="offset-sm-3 col-sm">
+				<button type="submit" class="btn btn-primary">Guardar</button>
+				<a th:href="@{ / }" class="btn btn-secondary">Cancelar</a>
+			</div>
+		</div>
+	</form>
+</main>
+</html>

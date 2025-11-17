@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html th:replace="~{_global :: global(~{::title}, ~{::main})}"
+	xmlns:th="https://thymeleaf.org">
+<title>Recetario: Listado de recetas</title>
+
+
+<main class="d-flex justify-content-center">
+	<table
+		class="table table-hover table-striped table-bordered w-100 mt-3">
+		<thead class="table-secondary">
+			<tr>
+				<th class="text-end">Id</th>
+				<th>Nombre</th>
+				<th>Dificultad</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr th:each="r : ${recetas}" th:object="${r}">
+				<th class="text-end" th:text="*{id}">1</th>
+				<td th:text="*{nombre}">Tortilla de patatas</td>
+				<td th:text="*{dificultad != null ? dificultad.nombre : '—'}">Fácil</td>
+			</tr>
+		</tbody>
+	</table>
+</main>
+
+
+</html>
